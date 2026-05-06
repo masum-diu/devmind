@@ -19,14 +19,13 @@ const services = [
 export default function Services() {
   return (
     <Box sx={{
-      height: { xs: "auto", md: "100vh" },
-      minHeight: { xs: "100svh", md: "unset" },
       display: "flex", alignItems: "center",
       background: "#07071f",
-      pt: { xs: "80px", md: 0 }, pb: { xs: 6, md: 0 },
+      py: { xs: 4, md: 10 },
+      minHeight: { md: "100vh" },
     }}>
       <Container maxWidth="lg">
-        <Box textAlign="center" mb={{ xs: 3, md: 4 }}>
+        <Box textAlign="center" mb={{ xs: 3, md: 5 }}>
           <Typography sx={{ color: "#6C63FF", fontWeight: 700, letterSpacing: 3, fontSize: "0.62rem", textTransform: "uppercase" }}>WHAT WE DO</Typography>
           <Typography sx={{ fontWeight: 800, color: "#fff", mt: 0.5, fontSize: { xs: "1.4rem", sm: "1.7rem", md: "2.2rem" } }}>
             Our <span style={{ background: "linear-gradient(135deg,#6C63FF,#3ECFCF)", WebkitBackgroundClip: "text", WebkitTextFillColor: "transparent" }}>Services</span>
@@ -44,7 +43,7 @@ export default function Services() {
                 borderRadius: 3, height: "100%", transition: "all 0.3s",
                 "&:hover": { border: "1px solid rgba(108,99,255,0.5)", background: "rgba(108,99,255,0.07)", transform: "translateY(-3px)" }
               }}>
-                <CardContent sx={{ p: { xs: 1.5, md: 2.5 }, "&:last-child": { pb: { xs: 1.5, md: 2.5 } } }}>
+                <CardContent sx={{ p: { xs: 1.8, md: 2.5 }, "&:last-child": { pb: { xs: 1.8, md: 2.5 } } }}>
                   <Box sx={{ display: "inline-flex", p: { xs: 0.8, md: 1 }, borderRadius: 2, background: "rgba(108,99,255,0.15)", color: "#6C63FF", mb: 1 }}>
                     {icon}
                   </Box>
