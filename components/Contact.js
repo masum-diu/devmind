@@ -7,6 +7,7 @@ import ArrowForwardIcon from "@mui/icons-material/ArrowForward";
 import GitHubIcon from "@mui/icons-material/GitHub";
 import LinkedInIcon from "@mui/icons-material/LinkedIn";
 import TwitterIcon from "@mui/icons-material/Twitter";
+import { SlideLeft, SlideRight } from "@/components/Animations";
 
 const inputSx = {
   "& .MuiOutlinedInput-root": {
@@ -47,6 +48,7 @@ export default function Contact() {
 
           {/* LEFT PANEL */}
           <Grid size={{ xs: 12, md: 5 }}>
+            <SlideLeft>
             <Box sx={{
               display: "flex", flexDirection: "column", justifyContent: "space-between",
               p: { xs: 3, md: 4 }, borderRadius: 4,
@@ -101,10 +103,12 @@ export default function Contact() {
                 </Stack>
               </Box>
             </Box>
+            </SlideLeft>
           </Grid>
 
           {/* RIGHT PANEL */}
           <Grid size={{ xs: 12, md: 7 }}>
+            <SlideRight>
             <Box sx={{ p: { xs: 3, md: 4 }, borderRadius: 4, background: "rgba(255,255,255,0.02)", border: "1px solid rgba(255,255,255,0.06)", height: "100%" }}>
               <Typography sx={{ color: "#fff", fontWeight: 700, fontSize: { xs: "0.9rem", md: "1rem" }, mb: 0.5 }}>Send a Message</Typography>
               <Typography sx={{ color: "rgba(255,255,255,0.3)", fontSize: "0.7rem", mb: 2.5 }}>Fill out the form below and we&apos;ll reach out shortly.</Typography>
@@ -142,6 +146,7 @@ export default function Contact() {
                 </Grid>
               </Grid>
             </Box>
+            </SlideRight>
           </Grid>
 
         </Grid>

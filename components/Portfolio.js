@@ -2,6 +2,7 @@
 import { Box, Container, Typography, Stack, Chip, Grid } from "@mui/material";
 import OpenInNewIcon from "@mui/icons-material/OpenInNew";
 import ArrowForwardIcon from "@mui/icons-material/ArrowForward";
+import { FadeUp, ScaleIn } from "@/components/Animations";
 
 const projects = [
   {
@@ -41,6 +42,7 @@ export default function Portfolio() {
       <Container maxWidth="lg" sx={{ position: "relative", zIndex: 1 }}>
 
         {/* Header */}
+        <FadeUp>
         <Stack direction={{ xs: "column", sm: "row" }} justifyContent="space-between" alignItems={{ xs: "flex-start", sm: "flex-end" }} mb={{ xs: 4, md: 6 }}>
           <Box>
             <Typography sx={{ color: "#6C63FF", fontWeight: 700, letterSpacing: 3, fontSize: "0.62rem", textTransform: "uppercase" }}>OUR WORK</Typography>
@@ -56,10 +58,12 @@ export default function Portfolio() {
             <Typography sx={{ color: "rgba(255,255,255,0.3)", fontSize: "0.72rem" }}>2 projects live & running</Typography>
           </Stack>
         </Stack>
+        </FadeUp>
 
         <Grid container spacing={{ xs: 2, md: 3 }}>
-          {projects.map(({ name, url, category, desc, tags, color, num, location }) => (
+          {projects.map(({ name, url, category, desc, tags, color, num, location }, i) => (
             <Grid size={{ xs: 12, md: 6 }} key={name}>
+              <ScaleIn delay={i * 0.15}>
               <Box
                 component="a" href={url} target="_blank" rel="noopener noreferrer"
                 sx={{
@@ -118,6 +122,7 @@ export default function Portfolio() {
                   <Typography sx={{ color: "rgba(255,255,255,0.25)", fontSize: "0.65rem" }}>📍 {location}</Typography>
                 </Stack>
               </Box>
+              </ScaleIn>
             </Grid>
           ))}
         </Grid>

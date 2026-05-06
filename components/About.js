@@ -1,6 +1,7 @@
 "use client";
 import { Box, Container, Typography, Grid, Stack } from "@mui/material";
 import CheckCircleIcon from "@mui/icons-material/CheckCircle";
+import { SlideLeft, SlideRight, FadeUp } from "@/components/Animations";
 
 const points = ["Agile Development Process", "Dedicated Project Manager", "On-time Delivery", "Post-launch Support", "Transparent Communication", "Scalable Architecture"];
 
@@ -17,6 +18,7 @@ export default function About() {
 
           {/* Image — desktop only */}
           <Grid size={{ xs: 12, md: 6 }} sx={{ display: { xs: "none", md: "block" } }}>
+            <SlideLeft>
             <Box sx={{ position: "relative" }}>
               <Box sx={{
                 width: "100%", height: 300, borderRadius: 4,
@@ -30,10 +32,12 @@ export default function About() {
                 <Typography sx={{ color: "rgba(255,255,255,0.85)", fontWeight: 600, fontSize: "0.65rem" }}>Years of Excellence</Typography>
               </Box>
             </Box>
+            </SlideLeft>
           </Grid>
 
           {/* Content */}
           <Grid size={{ xs: 12, md: 6 }}>
+            <SlideRight>
             <Typography sx={{ color: "#6C63FF", fontWeight: 700, letterSpacing: 3, fontSize: "0.62rem", textTransform: "uppercase" }}>WHO WE ARE</Typography>
             <Typography sx={{ fontWeight: 800, color: "#fff", mt: 0.5, mb: { xs: 2, md: 2.5 }, fontSize: { xs: "1.4rem", sm: "1.7rem", md: "2.2rem" }, lineHeight: 1.2 }}>
               Building Digital
@@ -67,6 +71,7 @@ export default function About() {
                 </Grid>
               ))}
             </Grid>
+            </SlideRight>
           </Grid>
 
         </Grid>
