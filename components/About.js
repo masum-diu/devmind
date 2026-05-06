@@ -6,49 +6,70 @@ const points = ["Agile Development Process", "Dedicated Project Manager", "On-ti
 
 export default function About() {
   return (
-    <Box sx={{ height: "100vh", display: "flex", alignItems: "center", overflow: "hidden", background: "linear-gradient(135deg, #05051a, #0d0d2b)" }}>
+    <Box sx={{
+      height: { xs: "auto", md: "100vh" },
+      minHeight: { xs: "100svh", md: "unset" },
+      display: "flex", alignItems: "center",
+      background: "linear-gradient(135deg, #05051a, #0d0d2b)",
+      pt: { xs: "80px", md: 0 }, pb: { xs: 6, md: 0 },
+    }}>
       <Container maxWidth="lg">
-        <Grid container spacing={6} alignItems="center">
-          <Grid size={{ xs: 12, md: 6 }}>
+        <Grid container spacing={{ xs: 3, md: 6 }} alignItems="center">
+
+          {/* Image — desktop only */}
+          <Grid size={{ xs: 12, md: 6 }} sx={{ display: { xs: "none", md: "block" } }}>
             <Box sx={{ position: "relative" }}>
               <Box sx={{
-                width: "100%", height: 320, borderRadius: 4,
+                width: "100%", height: 300, borderRadius: 4,
                 background: "linear-gradient(135deg, rgba(108,99,255,0.2), rgba(62,207,207,0.1))",
                 border: "1px solid rgba(108,99,255,0.2)", display: "flex", alignItems: "center", justifyContent: "center"
               }}>
-                <Typography sx={{ fontSize: "6rem", opacity: 0.15 }}>💡</Typography>
+                <Typography sx={{ fontSize: "5rem", opacity: 0.15 }}>💡</Typography>
               </Box>
-              <Box sx={{ position: "absolute", bottom: -16, right: -16, background: "linear-gradient(135deg,#6C63FF,#3ECFCF)", borderRadius: 3, p: 2, textAlign: "center" }}>
-                <Typography sx={{ fontWeight: 800, color: "#fff", fontSize: "1.4rem" }}>5+</Typography>
-                <Typography sx={{ color: "rgba(255,255,255,0.8)", fontWeight: 600, fontSize: "0.7rem" }}>Years of Excellence</Typography>
+              <Box sx={{ position: "absolute", bottom: -14, right: -14, background: "linear-gradient(135deg,#6C63FF,#3ECFCF)", borderRadius: 3, p: 1.8, textAlign: "center" }}>
+                <Typography sx={{ fontWeight: 800, color: "#fff", fontSize: "1.3rem" }}>5+</Typography>
+                <Typography sx={{ color: "rgba(255,255,255,0.85)", fontWeight: 600, fontSize: "0.65rem" }}>Years of Excellence</Typography>
               </Box>
             </Box>
           </Grid>
 
+          {/* Content */}
           <Grid size={{ xs: 12, md: 6 }}>
-            <Typography sx={{ color: "#6C63FF", fontWeight: 700, letterSpacing: 3, fontSize: "0.65rem", textTransform: "uppercase" }}>WHO WE ARE</Typography>
-            <Typography sx={{ fontWeight: 800, color: "#fff", mt: 0.5, mb: 2, fontSize: { xs: "1.6rem", md: "2.2rem" }, lineHeight: 1.2 }}>
+            <Typography sx={{ color: "#6C63FF", fontWeight: 700, letterSpacing: 3, fontSize: "0.62rem", textTransform: "uppercase" }}>WHO WE ARE</Typography>
+            <Typography sx={{ fontWeight: 800, color: "#fff", mt: 0.5, mb: { xs: 1.5, md: 2 }, fontSize: { xs: "1.4rem", sm: "1.7rem", md: "2.2rem" }, lineHeight: 1.2 }}>
               Building Digital
               <br />
               <span style={{ background: "linear-gradient(135deg,#6C63FF,#3ECFCF)", WebkitBackgroundClip: "text", WebkitTextFillColor: "transparent" }}>
                 Excellence
               </span>
             </Typography>
-            <Typography sx={{ color: "rgba(255,255,255,0.5)", lineHeight: 1.8, mb: 3, fontSize: "0.85rem" }}>
+
+            {/* Mobile stats */}
+            <Stack direction="row" spacing={3} sx={{ display: { xs: "flex", md: "none" }, mb: 2 }}>
+              {[["5+", "Years"], ["50+", "Projects"], ["30+", "Clients"]].map(([num, label]) => (
+                <Box key={label} textAlign="center">
+                  <Typography sx={{ fontWeight: 800, fontSize: "1.1rem", background: "linear-gradient(135deg,#6C63FF,#3ECFCF)", WebkitBackgroundClip: "text", WebkitTextFillColor: "transparent" }}>{num}</Typography>
+                  <Typography sx={{ color: "rgba(255,255,255,0.4)", fontSize: "0.6rem" }}>{label}</Typography>
+                </Box>
+              ))}
+            </Stack>
+
+            <Typography sx={{ color: "rgba(255,255,255,0.5)", lineHeight: 1.8, mb: { xs: 2, md: 3 }, fontSize: { xs: "0.78rem", md: "0.84rem" } }}>
               DevMind is a software solutions company passionate about building products that make a difference. We combine technical expertise with creative thinking to deliver exceptional digital experiences.
             </Typography>
 
-            <Grid container spacing={1}>
+            <Grid container spacing={{ xs: 0.8, md: 1 }}>
               {points.map((point) => (
                 <Grid size={{ xs: 12, sm: 6 }} key={point}>
                   <Stack direction="row" spacing={1} alignItems="center">
-                    <CheckCircleIcon sx={{ color: "#6C63FF", fontSize: 16 }} />
-                    <Typography sx={{ color: "rgba(255,255,255,0.7)", fontSize: "0.8rem", fontWeight: 500 }}>{point}</Typography>
+                    <CheckCircleIcon sx={{ color: "#6C63FF", fontSize: 14, flexShrink: 0 }} />
+                    <Typography sx={{ color: "rgba(255,255,255,0.7)", fontSize: { xs: "0.72rem", md: "0.78rem" }, fontWeight: 500 }}>{point}</Typography>
                   </Stack>
                 </Grid>
               ))}
             </Grid>
           </Grid>
+
         </Grid>
       </Container>
     </Box>

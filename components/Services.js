@@ -18,32 +18,38 @@ const services = [
 
 export default function Services() {
   return (
-    <Box sx={{ height: "100vh", display: "flex", alignItems: "center", overflow: "hidden", background: "#07071f" }}>
+    <Box sx={{
+      height: { xs: "auto", md: "100vh" },
+      minHeight: { xs: "100svh", md: "unset" },
+      display: "flex", alignItems: "center",
+      background: "#07071f",
+      pt: { xs: "80px", md: 0 }, pb: { xs: 6, md: 0 },
+    }}>
       <Container maxWidth="lg">
-        <Box textAlign="center" mb={4}>
-          <Typography sx={{ color: "#6C63FF", fontWeight: 700, letterSpacing: 3, fontSize: "0.65rem", textTransform: "uppercase" }}>WHAT WE DO</Typography>
-          <Typography sx={{ fontWeight: 800, color: "#fff", mt: 0.5, fontSize: { xs: "1.6rem", md: "2.2rem" } }}>
+        <Box textAlign="center" mb={{ xs: 3, md: 4 }}>
+          <Typography sx={{ color: "#6C63FF", fontWeight: 700, letterSpacing: 3, fontSize: "0.62rem", textTransform: "uppercase" }}>WHAT WE DO</Typography>
+          <Typography sx={{ fontWeight: 800, color: "#fff", mt: 0.5, fontSize: { xs: "1.4rem", sm: "1.7rem", md: "2.2rem" } }}>
             Our <span style={{ background: "linear-gradient(135deg,#6C63FF,#3ECFCF)", WebkitBackgroundClip: "text", WebkitTextFillColor: "transparent" }}>Services</span>
           </Typography>
-          <Typography sx={{ color: "rgba(255,255,255,0.4)", mt: 1, maxWidth: 400, mx: "auto", fontSize: "0.82rem" }}>
+          <Typography sx={{ color: "rgba(255,255,255,0.4)", mt: 0.8, maxWidth: 380, mx: "auto", fontSize: "0.78rem" }}>
             End-to-end software solutions tailored to your business needs.
           </Typography>
         </Box>
 
-        <Grid container spacing={2}>
+        <Grid container spacing={{ xs: 1.5, md: 2 }}>
           {services.map(({ icon, title, desc }) => (
-            <Grid size={{ xs: 12, sm: 6, md: 4 }} key={title}>
+            <Grid size={{ xs: 6, sm: 6, md: 4 }} key={title}>
               <Card sx={{
                 background: "rgba(255,255,255,0.03)", border: "1px solid rgba(255,255,255,0.07)",
                 borderRadius: 3, height: "100%", transition: "all 0.3s",
-                "&:hover": { border: "1px solid rgba(108,99,255,0.5)", background: "rgba(108,99,255,0.07)", transform: "translateY(-4px)" }
+                "&:hover": { border: "1px solid rgba(108,99,255,0.5)", background: "rgba(108,99,255,0.07)", transform: "translateY(-3px)" }
               }}>
-                <CardContent sx={{ p: 2.5 }}>
-                  <Box sx={{ display: "inline-flex", p: 1, borderRadius: 2, background: "rgba(108,99,255,0.15)", color: "#6C63FF", mb: 1.5 }}>
+                <CardContent sx={{ p: { xs: 1.5, md: 2.5 }, "&:last-child": { pb: { xs: 1.5, md: 2.5 } } }}>
+                  <Box sx={{ display: "inline-flex", p: { xs: 0.8, md: 1 }, borderRadius: 2, background: "rgba(108,99,255,0.15)", color: "#6C63FF", mb: 1 }}>
                     {icon}
                   </Box>
-                  <Typography sx={{ color: "#fff", fontWeight: 700, mb: 0.8, fontSize: "0.9rem" }}>{title}</Typography>
-                  <Typography sx={{ color: "rgba(255,255,255,0.45)", fontSize: "0.78rem", lineHeight: 1.6 }}>{desc}</Typography>
+                  <Typography sx={{ color: "#fff", fontWeight: 700, mb: 0.5, fontSize: { xs: "0.75rem", md: "0.88rem" } }}>{title}</Typography>
+                  <Typography sx={{ color: "rgba(255,255,255,0.45)", fontSize: { xs: "0.68rem", md: "0.76rem" }, lineHeight: 1.5, display: { xs: "none", sm: "block" } }}>{desc}</Typography>
                 </CardContent>
               </Card>
             </Grid>
